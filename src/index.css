@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: hsl(245, 58%, 51%);
+}
+
+@layer base {
+  body {
+    @apply antialiased text-gray-900 bg-gray-50;
+  }
+}
+
+@media print {
+    @page { margin: 0; }
+    body { background: white; }
+    /* Hide everything by default */
+    body > * { display: none; }
+    /* Only show the Resume Preview container */
+    #resume-preview-container, #resume-preview-container * {
+        display: block !important;
+        visibility: visible;
+    }
+    #resume-preview-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+}
